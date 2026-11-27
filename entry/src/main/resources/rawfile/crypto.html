@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>crypto</title></head>
+<body>
+<script src="xh_crypto.js"></script>
+<script src="fudan-crypto.js"></script>
+<script>
+function decryptToJson(input) {
+  try {
+    var out = decryptBody(input);
+    var data = (typeof out === 'string') ? out : JSON.stringify(out);
+    hmtBridge.onResult(JSON.stringify({ ok: true, data: data }));
+  } catch (e) {
+    hmtBridge.onResult(JSON.stringify({ ok: false, error: String(e) }));
+  }
+}
+function fudanSm2(payload) {
+  try {
+    var args = JSON.parse(payload);
+    var out = window.FudanCrypto.encryptSm2(args.text, args.der);
+    hmtBridge.onResult(JSON.stringify({ ok: true, data: out }));
+  } catch (e) {
+    hmtBridge.onResult(JSON.stringify({ ok: false, error: String(e) }));
+  }
+}
+function fudanRsa(payload) {
+  try {
+    var args = JSON.parse(payload);
+    var out = window.FudanCrypto.decryptRsa(args.data, args.pem);
+    hmtBridge.onResult(JSON.stringify({ ok: true, data: out }));
+  } catch (e) {
+    hmtBridge.onResult(JSON.stringify({ ok: false, error: String(e) }));
+  }
+}
+</script>
+</body>
+</html>

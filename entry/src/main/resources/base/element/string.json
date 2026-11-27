@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "号源监听主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "号源监听"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "号源监听"
+    }
+  ]
+}
